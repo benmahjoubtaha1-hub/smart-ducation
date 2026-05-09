@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion École Al Majd Jaouhara</title>
+    <style>
+        :root {
+            --bleu: #004aad;
+            --noir: #1a1a1a;
+            --blanc: #ffffff;
+            --gris: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            background-color: var(--gris);
+        }
+
+        /* Menu Latéral */
+        .sidebar {
+            width: 260px;
+            background-color: var(--noir);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h2 {
+            padding: 20px;
+            background: var(--bleu);
+            margin: 0;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: #ccc;
+            padding: 15px 20px;
+            text-align: left;
+            cursor: pointer;
+            border-bottom: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--bleu);
+            color: white;
+        }
+
+        .fullscreen-container {
+            margin-top: auto; /* Pousse le bouton vers le bas */
+            padding: 20px;
+            border-top: 1px solid #333;
+        }
+
+        #fullscreen-btn {
+            background-color: #333;
+            width: 100%;
+        }
+
+        #fullscreen-btn:hover {
+            background-color: #555;
+        }
+
+        /* Zone Principale */
+        .content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .section {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .section.active { display: block; }
+
+        h1 { color: var(--bleu); margin-top: 0; }
+
+        /* Formulaires et Cartes */
+        .form-group {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px dashed var(--bleu);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .btn-action {
+            background: var(--bleu);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-action:hover { opacity: 0.9; }
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Al Majd Jaouhara</h2>
+        <button class="nav-btn active" onclick="show('admin')">Administrateurs</button>
+        <button class="nav-btn" onclick="show('directeur')">Direction</button>
+        <button class="nav-btn" onclick="show('prof')">Professeurs</button>
+        <button class="nav-btn" onclick="show('eleve')">Étudiants</button>
+        <button class="nav-btn" onclick="show('chat')">Chat Global</button>
+        
+        <div class="fullscreen-container">
+            <button id="fullscreen-btn" class="btn-action" onclick="toggleFullScreen()">⛶ Plein Écran</button>
+        </div>
+    </div>
+
+    <div class="content">
+        
+        <div id="admin" class="section active">
+            <h1>Espace Administrateur</h1>
+            <div class="form-group">
+                <h3>Inscription & Création de Compte</h3>
+                <input type="text" placeholder="Nom complet">
+                <select>
+                    <option>Attribuer un rôle...</option>
+                    <option>Directeur</option>
+                    <option>Professeur</option>
+                    <option>Étudiant</option>
+                </select>
+                <input type="password" placeholder="Mot de passe provisoire">
+                <button class="btn-action">Créer l'utilisateur</button>
+            </div>
+            <div class="form-group">
+                <h3>Gestion des Documents Système</h3>
+                <input type="file" multiple>
+                <button class="btn-action">Sauvegarder les fichiers</button>
+            </div>
+        </div>
+
+        <div id="directeur" class="section">
+            <h1>Espace Direction</h1>
+            <div class="form-group">
+                <h3>Inscription Direction</h3>
+                <input type="text" placeholder="Identifiant Direction">
+                <input type="email" placeholder="Email institutionnel">
+                <button class="btn-action">S'enregistrer</button>
+            </div>
+            <div class="form-group">
+                <h3>Dépôt de Documents Administratifs</h3>
+                <input type="file">
+                <button class="btn-action">Publier la note de service</button>
+            </div>
+        </div>
+
+        <div id="prof" class="section">
+            <h1>Espace Professeurs</h1>
+            <div class="form-group">
+                <h3>Inscription Enseignant</h3>
+                <input type="text" placeholder="Nom et Prénom">
+                <input type="text" placeholder="Matière enseignée">
+                <button class="btn-action">Valider mon inscription</button>
+            </div>
+            <div class="form-group">
+                <h3>Partage de Supports (Cours/Examens)</h3>
+                <select>
+                    <option>Choisir la classe...</option>
+                    <option>7ème Année - A</option>
+                    <option>7ème Année - B</option>
+                </select>
+                <input type="file" title="Cours, Examens ou Corrigés">
+                <button class="btn-action">Mettre à disposition des élèves</button>
+            </div>
+        </div>
+
+        <div id="eleve" class="section">
+            <h1>Espace Étudiants</h1>
+            <div class="form-group">
+                <h3>Inscription Élève</h3>
+                <input type="text" placeholder="Nom de l'élève">
+                <select>
+                    <option>Ma Classe...</option>
+                    <option>7ème A</option>
+                    <option>7ème B</option>
+                </select>
+                <button class="btn-action">S'inscrire à la classe</button>
+            </div>
+            <div class="form-group">
+                <h3>Rendu de Devoirs</h3>
+                <p>Sélectionnez votre exercice complété :</p>
+                <input type="file">
+                <button class="btn-action">Envoyer au professeur</button>
+            </div>
+        </div>
+
+        <div id="chat" class="section">
+            <h1>Messagerie Multimédia</h1>
+            <div style="height: 250px; border: 1px solid #ddd; margin-bottom: 10px; padding: 10px; overflow-y: scroll;">
+                <p><strong>Système :</strong> Bienvenue dans le chat de l'école.</p>
+            </div>
+            <div class="form-group">
+                <textarea placeholder="Votre message..."></textarea>
+                <label>Partager un document/photo :</label>
+                <input type="file">
+                <button class="btn-action">Envoyer le message</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Fonction pour changer d'onglet
+        function show(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Fonction pour gérer le mode plein écran
+        function toggleFullScreen() {
+            var doc = window.document;
+            var docEl = doc.documentElement;
+
+            var requestFullScreen = docEl.requestFullscreen || docEl.mozRequestFullScreen || docEl.webkitRequestFullScreen || docEl.msRequestFullscreen;
+            var cancelFullScreen = doc.exitFullscreen || doc.mozCancelFullScreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+
+            var btn = document.getElementById('fullscreen-btn');
+
+            if(!doc.fullscreenElement && !doc.mozFullScreenElement && !doc.webkitFullscreenElement && !doc.msFullscreenElement) {
+                // Activer le plein écran
+                requestFullScreen.call(docEl);
+                btn.innerHTML = "✖ Quitter Plein Écran";
+                btn.style.backgroundColor = "#cc0000"; // Devient rouge pour indiquer la sortie
+            }
+            else {
+                // Quitter le plein écran
+                cancelFullScreen.call(doc);
+                btn.innerHTML = "⛶ Plein Écran";
+                btn.style.backgroundColor = "#333"; // Reprend sa couleur d'origine
+            }
+        }
+    </script>
+</body>
+</html>
